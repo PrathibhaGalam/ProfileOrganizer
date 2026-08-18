@@ -1,0 +1,27 @@
+<div class="page-content" *ngIf="!loading && !error">
+  <div style="margin-bottom: 24px">
+    <h1 style="font-size: 1.6rem; margin-bottom: 4px">
+      👋 Welcome back, <span class="gradient-text">{{ student?.name?.split(' ')[0] }}</span>
+    </h1>
+    <p style="color: var(--text-muted)">
+      Manage your profile, coding handles, achievements, and certificates below.
+    </p>
+  </div>
+
+  <app-student-card
+    *ngIf="student"
+    [student]="student"
+    [token]="session.token"
+    [isOwnProfile]="true"
+    (refresh)="onRefresh()"
+  ></app-student-card>
+</div>
+
+<div *ngIf="loading" class="loading-center" aria-busy="true">
+  <span class="spinner spinner-lg"></span>
+  <span>Loading your profile…</span>
+</div>
+
+<div *ngIf="error" class="alert alert-error" style="max-width: 500px; margin: 48px auto" role="alert">
+  <span>⚠️</span> {{ error }}
+</div>

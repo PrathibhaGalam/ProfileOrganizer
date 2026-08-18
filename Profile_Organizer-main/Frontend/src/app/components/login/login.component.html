@@ -1,0 +1,257 @@
+<main class="login-page">
+  <form
+    class="login-panel"
+    [style.width]="getFormWidth()"
+    (ngSubmit)="handleSubmit($event)"
+    novalidate
+  >
+    <div class="login-panel-header">
+      <div class="login-logo" aria-hidden="true">🎓</div>
+      <h1>Student Profile<br />Organizer</h1>
+      <p>
+        {{
+          isSignup
+            ? role === 'admin'
+              ? 'Register initial admin account'
+              : 'Create student account'
+            : 'Sign in to access your dashboard'
+        }}
+      </p>
+    </div>
+
+    <div class="login-role-tabs" role="group" aria-label="Role selection">
+      <button
+        type="button"
+        class="role-tab"
+        [class.active]="role === 'student'"
+        (click)="switchRole('student')"
+        [attr.aria-pressed]="role === 'student'"
+      >
+        🧑‍🎓 Student
+      </button>
+      <button
+        type="button"
+        class="role-tab"
+        [class.active]="role === 'admin'"
+        (click)="switchRole('admin')"
+        [attr.aria-pressed]="role === 'admin'"
+      >
+        🔑 Admin
+      </button>
+    </div>
+
+    <div style="display: flex; background: var(--bg-base); padding: 4px; border-radius: var(--radius-md); gap: 4px">
+      <button
+        type="button"
+        class="btn btn-sm"
+        [class.btn-primary]="!isSignup"
+        [class.btn-ghost]="isSignup"
+        style="flex: 1"
+        (click)="toggleSignup(false)"
+      >
+        Sign In
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm"
+        [class.btn-primary]="isSignup"
+        [class.btn-ghost]="!isSignup"
+        style="flex: 1"
+        (click)="toggleSignup(true)"
+      >
+        Sign Up
+      </button>
+    </div>
+
+    <div *ngIf="error" class="alert alert-error" role="alert">
+      <span>⚠️</span> {{ error }}
+    </div>
+    <div *ngIf="successMsg" class="alert alert-success" role="alert">
+      <span>✓</span> {{ successMsg }}
+    </div>
+
+    <!-- Sign In Form -->
+    <div *ngIf="!isSignup">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input
+          id="username"
+          class="form-input"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Enter your username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div style="position: relative">
+          <input
+            id="password"
+            class="form-input"
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+          <button
+            type="button"
+            style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1.2rem"
+            (click)="showPassword = !showPassword"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+          >
+            {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign Up Form - Admin -->
+    <div *ngIf="isSignup && role === 'admin'">
+      <div class="form-group">
+        <label class="form-label" for="admin-username">Admin Username</label>
+        <input
+          id="admin-username"
+          class="form-input"
+          [(ngModel)]="username"
+          name="admin-username"
+          placeholder="Choose admin username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="admin-password">Admin Password</label>
+        <input
+          id="admin-password"
+          class="form-input"
+          type="password"
+          [(ngModel)]="password"
+          name="admin-password"
+          placeholder="Create a strong password"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="admin-confirm-password">Confirm Password</label>
+        <input
+          id="admin-confirm-password"
+          class="form-input"
+          type="password"
+          [(ngModel)]="confirmPassword"
+          name="admin-confirm-password"
+          placeholder="Confirm password"
+          required
+        />
+      </div>
+    </div>
+
+    <!-- Sign Up Form - Student -->
+    <div *ngIf="isSignup && role === 'student'">
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="student-username">Roll Number</label>
+          <input
+            id="student-username"
+            class="form-input"
+            [(ngModel)]="username"
+            name="student-username"
+            placeholder="e.g. 22CS001"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="student-name">Full Name</label>
+          <input
+            id="student-name"
+            class="form-input"
+            [(ngModel)]="name"
+            name="student-name"
+            placeholder="Your full name"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="student-email">Email Address</label>
+        <input
+          id="student-email"
+          class="form-input"
+          type="email"
+          [(ngModel)]="email"
+          name="student-email"
+          placeholder="student@example.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="student-mobile">Mobile Number</label>
+        <input
+          id="student-mobile"
+          class="form-input"
+          type="tel"
+          [(ngModel)]="mobile"
+          name="student-mobile"
+          placeholder="+91 98765 43210"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="student-password">Password</label>
+        <input
+          id="student-password"
+          class="form-input"
+          type="password"
+          [(ngModel)]="password"
+          name="student-password"
+          placeholder="Create a password"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="student-confirm-password">Confirm Password</label>
+        <input
+          id="student-confirm-password"
+          class="form-input"
+          type="password"
+          [(ngModel)]="confirmPassword"
+          name="student-confirm-password"
+          placeholder="Confirm password"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Profile Picture <span style="color: var(--text-muted); font-weight: 400">(optional)</span></label>
+        <label class="file-input-label">
+          <input type="file" accept="image/*" (change)="onFileChange($event)" />
+          <ng-container *ngIf="pfpFile; else noFile">
+            <span style="font-size: 1.8rem">🖼️</span>
+            <span style="font-weight: 600; color: var(--text-primary)">{{ pfpFile.name }}</span>
+          </ng-container>
+          <ng-template #noFile>
+            <span style="font-size: 1.8rem">📷</span>
+            <span>Click to upload a photo</span>
+          </ng-template>
+        </label>
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      style="width: 100%; margin-top: 16px"
+      [disabled]="submitting"
+    >
+      <span *ngIf="submitting" class="spinner" style="width: 16px; height: 16px; border-width: 2px; margin-right: 8px"></span>
+      {{ isSignup ? (role === 'admin' ? 'Create Admin Account' : 'Create Account') : 'Sign In' }}
+    </button>
+  </form>
+</main>

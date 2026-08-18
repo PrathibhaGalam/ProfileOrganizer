@@ -1,0 +1,4 @@
+<div [ngClass]="'avatar avatar-' + size" [attr.aria-label]="'Avatar for ' + name">
+  <img *ngIf="pfpUrl" [src]="pfpUrl" [alt]="name" />
+  <div *ngIf="!pfpUrl" class="avatar-initials">{{ initials }}</div>
+</div>

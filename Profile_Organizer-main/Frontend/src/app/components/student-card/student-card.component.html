@@ -1,0 +1,73 @@
+<div class="anim-fade">
+  <div class="card" style="margin-bottom: 20px">
+    <div class="student-card-header">
+      <app-avatar [name]="student.name" size="lg"></app-avatar>
+      <div class="student-card-info">
+        <div class="student-card-name">{{ student.name }}</div>
+
+        <div class="student-info-grid" style="margin-top: 12px">
+          <div class="info-row">
+            <span class="label">Roll Number</span>
+            <span class="value" style="font-family: monospace; letter-spacing: 0.04em">
+              {{ student.rollNumber }}
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="label">Email</span>
+            <span class="value">
+              <a [href]="'mailto:' + student.email">{{ student.email }}</a>
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="label">Mobile</span>
+            <span class="value">
+              <a [href]="'tel:' + student.mobile">{{ student.mobile }}</a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="canEdit">
+        <button id="edit-profile-btn" class="btn btn-secondary btn-sm" (click)="editOpen = true">
+          ✏️ Edit Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-coding-profile-panel
+    [profile]="student.codingProfile ?? null"
+    [rollNumber]="student.rollNumber"
+    [token]="token"
+    [canEdit]="canEdit"
+    (refresh)="onRefresh()"
+  ></app-coding-profile-panel>
+
+  <div class="grid-2" style="margin-top: 20px">
+    <app-attachments-panel
+      type="achievement"
+      [files]="student.achievements ?? []"
+      [rollNumber]="student.rollNumber"
+      [token]="token"
+      [canEdit]="canEdit"
+      (refresh)="onRefresh()"
+    ></app-attachments-panel>
+    <app-attachments-panel
+      type="certificate"
+      [files]="student.certificates ?? []"
+      [rollNumber]="student.rollNumber"
+      [token]="token"
+      [canEdit]="canEdit"
+      (refresh)="onRefresh()"
+    ></app-attachments-panel>
+  </div>
+
+  <app-edit-profile-modal
+    *ngIf="editOpen"
+    [isOpen]="editOpen"
+    [student]="student"
+    [token]="token"
+    (close)="editOpen = false"
+    (saved)="onRefresh()"
+  ></app-edit-profile-modal>
+</div>

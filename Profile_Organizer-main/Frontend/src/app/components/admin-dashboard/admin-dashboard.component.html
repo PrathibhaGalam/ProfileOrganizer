@@ -1,0 +1,94 @@
+<div class="page-content">
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px">
+    <div>
+      <h1 style="font-size: 1.6rem; margin-bottom: 4px">
+        🔑 <span class="gradient-text">Admin Dashboard</span>
+      </h1>
+      <p style="color: var(--text-muted)">
+        {{ students.length }} student{{ students.length !== 1 ? 's' : '' }} enrolled
+      </p>
+    </div>
+    <button id="add-student-btn" class="btn btn-primary" (click)="addOpen = true">
+      ➕ Add Student
+    </button>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="student-list-panel">
+      <div class="student-list-header">
+        <h3 style="margin: 0">Students</h3>
+        <div class="student-list-search">
+          <span class="search-icon">🔍</span>
+          <input
+            id="student-search"
+            class="form-input"
+            placeholder="Search by name or roll no…"
+            [(ngModel)]="search"
+            aria-label="Search students"
+          />
+        </div>
+      </div>
+
+      <div class="student-list-items" role="list">
+        <div *ngIf="loadingList" class="loading-center" style="padding: 32px 16px">
+          <span class="spinner"></span> Loading…
+        </div>
+        <div *ngIf="!loadingList && filtered.length === 0" class="empty-state" style="padding: 32px 16px">
+          <span class="empty-state-icon">🔍</span>
+          <p>{{ search ? 'No results found.' : 'No students yet.' }}</p>
+        </div>
+        <div
+          *ngFor="let s of filtered"
+          class="student-list-item"
+          [class.active]="selectedRn === s.rollNumber"
+          (click)="loadDetail(s.rollNumber)"
+          role="listitem"
+          [attr.aria-selected]="selectedRn === s.rollNumber"
+          tabindex="0"
+          (keydown.enter)="loadDetail(s.rollNumber)"
+        >
+          <app-avatar [name]="s.name" size="sm"></app-avatar>
+          <div class="student-list-item-info">
+            <div class="student-list-item-name">{{ s.name }}</div>
+            <div class="student-list-item-rn">{{ s.rollNumber }}</div>
+          </div>
+          <button
+            class="btn btn-danger btn-sm student-list-item-del"
+            (click)="handleDelete(s.rollNumber, s.name, $event)"
+            [disabled]="deletingRn === s.rollNumber"
+            [attr.aria-label]="'Delete ' + s.name"
+          >
+            {{ deletingRn === s.rollNumber ? '…' : '🗑️' }}
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div *ngIf="loadingDetail" class="loading-center" style="min-height: 300px" aria-busy="true">
+        <span class="spinner spinner-lg"></span>
+        <span>Loading student details…</span>
+      </div>
+      <div *ngIf="!loadingDetail && selected">
+        <app-student-card
+          [student]="selected"
+          [token]="session.token"
+          [isAdmin]="true"
+          (refresh)="onStudentRefresh()"
+        ></app-student-card>
+      </div>
+      <div *ngIf="!loadingDetail && !selected" class="no-data-panel" style="min-height: 300px">
+        <span class="icon">👈</span>
+        <h3>Select a Student</h3>
+        <p>Click a student from the list to view their full profile.</p>
+      </div>
+    </main>
+  </div>
+
+  <app-add-student-modal
+    [isOpen]="addOpen"
+    [token]="session.token"
+    (close)="addOpen = false"
+    (added)="onStudentAdded()"
+  ></app-add-student-modal>
+</div>

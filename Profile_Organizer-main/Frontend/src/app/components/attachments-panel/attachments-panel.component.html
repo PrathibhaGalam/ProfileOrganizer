@@ -1,0 +1,50 @@
+<div>
+  <app-upload-modal
+    [isOpen]="uploadOpen"
+    [title]="'⬆️ Upload ' + label"
+    (close)="uploadOpen = false"
+    (upload)="handleUpload($event)"
+  ></app-upload-modal>
+
+  <div class="card anim-up" style="animation-delay: 0.15s">
+    <div class="section-header">
+      <h3>{{ icon }} {{ labelPl }}</h3>
+      <button *ngIf="canEdit" [id]="'upload-' + type + '-btn'" class="btn btn-ghost btn-sm" (click)="uploadOpen = true">
+        ⬆️ Upload
+      </button>
+    </div>
+
+    <div *ngIf="files.length === 0" class="empty-state">
+      <span class="empty-state-icon">{{ icon }}</span>
+      <p>No {{ labelPl.toLowerCase() }} uploaded yet.</p>
+      <button *ngIf="canEdit" class="btn btn-primary btn-sm" (click)="uploadOpen = true">
+        Upload {{ label }}
+      </button>
+    </div>
+
+    <div *ngIf="files.length > 0" class="attachments-grid">
+      <div *ngFor="let f of files" class="attachment-item">
+        <div class="attachment-icon">📄</div>
+        <div class="attachment-info">
+          <div class="attachment-desc" [title]="f.description">{{ f.description }}</div>
+          <div class="attachment-type">{{ f.contentType || 'File' }}</div>
+        </div>
+        <div class="attachment-actions">
+          <a [href]="getUrl(f.id)" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm" [attr.aria-label]="'Open ' + f.description">
+            Open
+          </a>
+          <button
+            *ngIf="canEdit"
+            class="btn btn-danger btn-sm btn-icon"
+            (click)="handleDelete(f.description)"
+            [disabled]="deletingDesc === f.description"
+            [attr.aria-label]="'Delete ' + f.description"
+          >
+            <span *ngIf="deletingDesc === f.description" class="spinner" style="width: 14px; height: 14px; border-width: 2px"></span>
+            <span *ngIf="!deletingDesc || deletingDesc !== f.description">🗑️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

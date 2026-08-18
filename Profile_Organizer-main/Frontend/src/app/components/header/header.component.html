@@ -1,0 +1,24 @@
+<header class="app-header" role="banner">
+  <div class="app-header-brand">
+    <div class="app-header-logo" aria-hidden="true">🎓</div>
+    <span class="app-header-brand-name">Student Profile Organizer</span>
+  </div>
+
+  <div class="app-header-right">
+    <div class="app-header-user">
+      <div class="user-info-text" [attr.aria-label]="'Signed in user'">
+        <span class="name">{{ session?.username }}</span>
+        <span class="role">{{ session?.role }}</span>
+      </div>
+      <app-avatar [name]="session?.username ?? '?'" size="sm"></app-avatar>
+    </div>
+
+    <span [ngClass]="isAdmin ? 'badge badge-accent' : 'badge badge-primary'" [attr.aria-label]="'Role: ' + session?.role">
+      {{ isAdmin ? '🔑' : '🧑‍🎓' }} {{ session?.role }}
+    </span>
+
+    <button class="btn btn-ghost btn-sm" (click)="onLogout()" aria-label="Sign out">
+      Sign out
+    </button>
+  </div>
+</header>

@@ -1,0 +1,56 @@
+<div>
+  <app-edit-coding-modal
+    [isOpen]="editOpen"
+    [profile]="profile"
+    [rollNumber]="rollNumber"
+    [token]="token"
+    (close)="editOpen = false"
+    (saved)="refresh.emit()"
+  ></app-edit-coding-modal>
+
+  <div class="card anim-up" style="animation-delay: 0.1s">
+    <div class="section-header">
+      <h3>💻 Coding Profiles</h3>
+      <div *ngIf="canEdit" style="display: flex; gap: 8px">
+        <button id="edit-coding-btn" class="btn btn-ghost btn-sm" (click)="editOpen = true">
+          {{ profile ? '✏️ Edit' : '➕ Add' }}
+        </button>
+        <button
+          *ngIf="profile"
+          class="btn btn-danger btn-sm"
+          (click)="handleDelete()"
+          [disabled]="deleting"
+        >
+          {{ deleting ? '…' : '🗑️' }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="profile" class="coding-platform-grid">
+      <ng-container *ngFor="let p of platforms">
+        <a
+          *ngIf="getPlatformValue(p.key)"
+          [href]="p.urlBase + getPlatformValue(p.key)"
+          target="_blank"
+          rel="noreferrer"
+          class="coding-platform-card"
+          [attr.aria-label]="p.label + ' profile: ' + getPlatformValue(p.key)"
+        >
+          <span class="platform-icon">{{ p.icon }}</span>
+          <span class="platform-name">{{ p.label }}</span>
+          <span class="platform-username" [style.color]="p.color">
+            {{ getPlatformValue(p.key) }}
+          </span>
+        </a>
+      </ng-container>
+    </div>
+
+    <div *ngIf="!profile" class="empty-state">
+      <span class="empty-state-icon">💻</span>
+      <p>No coding profiles added yet.</p>
+      <button *ngIf="canEdit" class="btn btn-primary btn-sm" (click)="editOpen = true">
+        Add Profiles
+      </button>
+    </div>
+  </div>
+</div>

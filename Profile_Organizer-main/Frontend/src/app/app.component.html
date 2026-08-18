@@ -1,0 +1,19 @@
+<div class="app-root" *ngIf="showContent">
+  <div *ngIf="!session">
+    <app-login (login)="handleLogin($event)"></app-login>
+  </div>
+
+  <div *ngIf="session" class="app-shell">
+    <app-header [session]="session" (logout)="handleLogout()"></app-header>
+
+    <div *ngIf="session.role === 'Admin'">
+      <app-admin-dashboard [session]="session"></app-admin-dashboard>
+    </div>
+
+    <div *ngIf="session.role !== 'Admin'">
+      <app-student-dashboard [session]="session"></app-student-dashboard>
+    </div>
+  </div>
+
+  <app-toast-container></app-toast-container>
+</div>

@@ -1,0 +1,21 @@
+<div
+  *ngIf="isOpen"
+  class="modal-overlay"
+  (click)="onOverlayClick($event)"
+  (keydown)="onEscape($event)"
+  role="dialog"
+  aria-modal="true"
+>
+  <div [ngClass]="'modal-box' + (size ? ' modal-' + size : '')">
+    <div class="modal-header">
+      <h2>{{ title }}</h2>
+      <button class="modal-close" (click)="close.emit()" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <ng-content></ng-content>
+    </div>
+    <div class="modal-footer" *ngIf="true">
+      <ng-content select="[modal-footer]"></ng-content>
+    </div>
+  </div>
+</div>

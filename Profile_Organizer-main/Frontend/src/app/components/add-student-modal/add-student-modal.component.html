@@ -1,0 +1,98 @@
+<app-modal [isOpen]="isOpen" title="➕ Add New Student" (close)="onClose()">
+  <div *ngIf="error" class="alert alert-error" role="alert">
+    <span>⚠️</span> {{ error }}
+  </div>
+
+  <div class="grid-2">
+    <div class="form-group">
+      <label class="form-label" for="add-rn">Roll Number</label>
+      <input
+        id="add-rn"
+        class="form-input"
+        [value]="form.rollNumber"
+        (change)="handleChange('rollNumber', $any($event.target).value)"
+        placeholder="e.g. 22CS001"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="add-name">Full Name</label>
+      <input
+        id="add-name"
+        class="form-input"
+        [value]="form.name"
+        (change)="handleChange('name', $any($event.target).value)"
+        placeholder="Student's full name"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="add-email">Email Address</label>
+    <input
+      id="add-email"
+      class="form-input"
+      type="email"
+      [value]="form.email"
+      (change)="handleChange('email', $any($event.target).value)"
+      placeholder="student@example.com"
+      required
+    />
+  </div>
+
+  <div class="grid-2">
+    <div class="form-group">
+      <label class="form-label" for="add-mobile">Mobile Number</label>
+      <input
+        id="add-mobile"
+        class="form-input"
+        type="tel"
+        [value]="form.mobile"
+        (change)="handleChange('mobile', $any($event.target).value)"
+        placeholder="+91 98765 43210"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="add-password">Initial Password</label>
+      <input
+        id="add-password"
+        class="form-input"
+        type="password"
+        [value]="form.password"
+        (change)="handleChange('password', $any($event.target).value)"
+        placeholder="Set a password"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label"
+      >Profile Picture
+      <span style="color: var(--text-muted); font-weight: 400">(optional)</span>
+    </label>
+    <label class="file-input-label">
+      <input type="file" accept="image/*" (change)="onFileChange($event)" />
+      <ng-container *ngIf="pfpFile; else noFile">
+        <span style="font-size: 1.8rem">🖼️</span>
+        <span style="font-weight: 600; color: var(--text-primary)">{{ pfpFile.name }}</span>
+      </ng-container>
+      <ng-template #noFile>
+        <span style="font-size: 1.8rem">📷</span>
+        <span>Click to upload a photo</span>
+      </ng-template>
+    </label>
+  </div>
+
+  <div modal-footer style="display: flex; gap: 12px; margin-top: 16px">
+    <button class="btn btn-secondary" (click)="onClose()" type="button">
+      Cancel
+    </button>
+    <button id="add-student-submit-btn" class="btn btn-primary" (click)="handleSave($event)" [disabled]="saving">
+      <span *ngIf="saving" class="spinner" style="width: 16px; height: 16px; border-width: 2px; margin-right: 8px"></span>
+      {{ saving ? 'Adding…' : '➕ Add Student' }}
+    </button>
+  </div>
+</app-modal>

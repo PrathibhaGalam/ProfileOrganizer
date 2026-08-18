@@ -1,0 +1,10 @@
+<div class="toast-container" role="region" aria-label="Notifications">
+  <div
+    *ngFor="let t of toasts"
+    [ngClass]="'toast toast-' + t.type + (t.exiting ? ' exit' : '')"
+    role="alert"
+  >
+    <span class="toast-icon">{{ getIcon(t.type) }}</span>
+    <span class="toast-text">{{ t.message }}</span>
+  </div>
+</div>

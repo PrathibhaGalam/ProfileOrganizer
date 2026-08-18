@@ -1,0 +1,82 @@
+<app-modal [isOpen]="isOpen" title="✏️ Edit Profile" (close)="onClose()">
+  <div *ngIf="error" class="alert alert-error" role="alert">
+    <span>⚠️</span> {{ error }}
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="edit-name">Full Name</label>
+    <input
+      id="edit-name"
+      class="form-input"
+      [(ngModel)]="form.name"
+      placeholder="Full name"
+      required
+    />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="edit-email">Email Address</label>
+    <input
+      id="edit-email"
+      class="form-input"
+      type="email"
+      [(ngModel)]="form.email"
+      placeholder="student@example.com"
+      required
+    />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="edit-mobile">Mobile Number</label>
+    <input
+      id="edit-mobile"
+      class="form-input"
+      type="tel"
+      [(ngModel)]="form.mobile"
+      placeholder="+91 98765 43210"
+      required
+    />
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="form-group">
+    <label class="form-label" for="edit-password">
+      New Password
+      <span style="color: var(--text-muted); font-weight: 400">(leave blank to keep current)</span>
+    </label>
+    <input
+      id="edit-password"
+      class="form-input"
+      type="password"
+      [(ngModel)]="form.password"
+      placeholder="New password"
+    />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Profile Picture</label>
+    <label class="file-input-label">
+      <input type="file" accept="image/*" (change)="onFileChange($event)" />
+      <ng-container *ngIf="pfpFile; else noFile">
+        <span style="font-size: 1.8rem">🖼️</span>
+        <span style="font-weight: 600; color: var(--text-primary)">{{ pfpFile.name }}</span>
+        <span style="font-size: 0.75rem">Click to change</span>
+      </ng-container>
+      <ng-template #noFile>
+        <span style="font-size: 1.8rem">🖼️</span>
+        <span>Click to upload a new photo</span>
+      </ng-template>
+    </label>
+  </div>
+
+  <div modal-footer style="display: flex; gap: 12px; margin-top: 16px">
+    <button class="btn btn-secondary" (click)="onClose()" type="button">
+      Cancel
+    </button>
+    <button id="save-profile-btn" class="btn btn-primary" (click)="handleSave($event)" [disabled]="saving">
+      <span *ngIf="saving" class="spinner" style="width: 16px; height: 16px; border-width: 2px; margin-right: 8px"></span>
+      {{ saving ? 'Saving…' : '💾 Save Changes' }}
+    </button>
+  </div>
+</app-modal>
